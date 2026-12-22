@@ -162,7 +162,7 @@ export function createPendulumView() {
     const shown = RACERS.filter(({ key }) => enabled[key]);
     const lane = window.innerWidth < 520 ? 118 : 150;
     const { ctx, width } = fitCanvas(stage, lane * Math.max(1, shown.length));
-    const scale = Math.min(width / (2 * RAIL_HALF_LENGTH + 0.5), (lane - 40) / (Math.max(1, settings.length) * 1.02));
+    const scale = Math.min(width / (2 * RAIL_HALF_LENGTH + 0.5), (lane - 52) / (Math.max(1, settings.length) * 1.02));
     const centre = width / 2;
     shown.forEach(({ key, label }, i) => {
       const sim = sims[key];
@@ -234,7 +234,7 @@ export function createPendulumView() {
     for (const { key } of RACERS) {
       const sim = sims[key];
       const chip = chips[key];
-      const state = sim.status === 'ok' ? `balancing ${sim.t.toFixed(0)} s`
+      const state = sim.status === 'ok' ? `up ${sim.t.toFixed(0)} s`
         : sim.status === 'fell' ? 'fell' : 'hit end stop';
       chip.line1.textContent = state;
       chip.line1.classList.toggle('bad', sim.status !== 'ok');

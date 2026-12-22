@@ -23,5 +23,5 @@ export const MOTOR_COST = Object.freeze({ errorScale: 50, steady: 0.2, slew: 0.0
 export const PENDULUM_NOISE = Object.freeze([0.003, 0.015, 0.003, 0.015]); // m, m/s, rad, rad/s
 export const MOTOR_NOISE = Object.freeze([0.02, 0.5]); // A, rad/s
 
-// Placeholders until train/train.mjs has run; it writes js/control/tuned.js.
+// Tuned gains; train/train.mjs writes js/control/tuned.js.
 export { PENDULUM_PID_DEFAULT, MOTOR_PID_DEFAULT, MOTOR_LQR_DEFAULT } from '../control/tuned.js';

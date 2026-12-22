@@ -44,7 +44,8 @@ export async function renderScorecard(box) {
         el('li', {}, 'This is a simulation. No controller here has run on real hardware.'),
         el('li', {}, 'All controllers measure every state, including velocities. A real rig would have to estimate those.'),
         el('li', {}, 'PID gains and the network were tuned on the same kind of random cases. The pendulum LQR was not tuned: it uses the score’s own weights.'),
-        el('li', {}, 'One training run per network. Another seed would give somewhat different weights and numbers.')),
+        el('li', {}, 'The motor score was changed once, after seeing results, so that a small lasting error costs something.'),
+        el('li', {}, 'The table shows one training run per network. When the motor network was retrained twice, its score and slow recovery from a load stayed, but its time to reach a target, overshoot, noise jitter and delay tolerance changed a lot. Do not rely on those four.')),
     );
   } catch (error) {
     box.textContent = `Could not load results/scorecard.json: ${error.message}`;

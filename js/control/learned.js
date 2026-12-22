@@ -28,6 +28,11 @@ export function pendulumLearned(weights) {
 
 // The network is also given the running integral of the speed error, the same
 // information PID and LQR use to remove the offset a load causes.
+// Anti-windup limit on that integral. It has to be wide: a first version stopped
+// at 15, which this network hit at negative targets, leaving a 4 rad/s error
+// that was the limit's fault and not the network's.
+const Z_LIMIT = 100;
+
 export function motorLearned(weights) {
   const net = mlp(MOTOR_NET, weights);
   const inputs = [0, 0, 0, 0, 0];
@@ -41,7 +46,7 @@ export function motorLearned(weights) {
       inputs[2] = i / 3;
       inputs[3] = z / 5;
       inputs[4] = ref / 100;
-      z = Math.max(-15, Math.min(15, z + (ref - w) * dt));
+      z = Math.max(-Z_LIMIT, Math.min(Z_LIMIT, z + (ref - w) * dt));
       out = net(inputs) * MOTOR_VOLT_LIMIT;
       return out;
     },

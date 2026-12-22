@@ -108,7 +108,7 @@ export function motorCards(container, { pidGains, lqrGain, onPid }) {
       lqrBars),
     card('net', 'Learned',
       p('A network of 129 numbers given the error, speed, current, integral of the error and target. It was trained on random targets up to 90 rad/s and random loads.'),
-      p('A motor is linear, so there is little here for a network to add over LQR. It has to learn by trial what the other two get from structure.'),
+      p('It overshoots little but is slow to remove the last of a load error. A motor is linear, so there is little for a network to add over LQR: it has to learn by trial what the other two get from structure.'),
       formula('V = 12·net(e, ω, i, ∫e, target)\n5 → 8 → 8 → 1, tanh'),
       netBars),
   );

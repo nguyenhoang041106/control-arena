@@ -175,9 +175,9 @@
    "better": "lower",
    "tie": 0.002,
    "values": {
-    "pid": 0.429,
-    "lqr": 0.429,
-    "net": 0.434
+    "pid": 0.449,
+    "lqr": 0.448,
+    "net": 0.471
    }
   },
   {
@@ -187,9 +187,9 @@
    "better": "lower",
    "tie": 0.02,
    "values": {
-    "pid": 0.19,
-    "lqr": 0.22,
-    "net": 0.17
+    "pid": 0.18,
+    "lqr": 0.24,
+    "net": 0.35
    }
   },
   {
@@ -199,9 +199,9 @@
    "better": "lower",
    "tie": 0.2,
    "values": {
-    "pid": 0.3,
-    "lqr": 1.21,
-    "net": 1.01
+    "pid": 0.45,
+    "lqr": 1.2,
+    "net": 0
    }
   },
   {
@@ -211,9 +211,9 @@
    "better": "lower",
    "tie": 0.2,
    "values": {
-    "pid": 3.9,
-    "lqr": 4.39,
-    "net": 3.75
+    "pid": 4.74,
+    "lqr": 5,
+    "net": 4.29
    }
   },
   {
@@ -223,45 +223,45 @@
    "better": "lower",
    "tie": 0.02,
    "values": {
-    "pid": 0.13,
-    "lqr": 0.16,
-    "net": null
+    "pid": 0.15,
+    "lqr": 0.19,
+    "net": 1.69
    }
   },
   {
    "id": "loadError",
-   "label": "Error left under that load",
+   "label": "Error still there 6 s after the load lands",
    "unit": "rad/s",
    "better": "lower",
    "tie": 0.05,
    "values": {
     "pid": 0,
     "lqr": 0,
-    "net": 0.5
+    "net": 0.64
    }
   },
   {
    "id": "targets",
-   "label": "Worst steady error over targets −90 to 90",
+   "label": "Worst error after 6 s, targets −90 to 90",
    "unit": "rad/s",
    "better": "lower",
    "tie": 0.05,
    "values": {
     "pid": 0,
     "lqr": 0,
-    "net": 4.43
+    "net": 0.05
    }
   },
   {
    "id": "outside",
-   "label": "Error at 110 rad/s, faster than it practised",
+   "label": "Error after 6 s at 110 rad/s, faster than it practised",
    "unit": "rad/s",
    "better": "lower",
    "tie": 0.05,
    "values": {
     "pid": 0,
     "lqr": 0,
-    "net": 0.55
+    "net": 0.15
    }
   },
   {
@@ -271,9 +271,9 @@
    "better": "lower",
    "tie": 0.02,
    "values": {
-    "pid": 3.18,
-    "lqr": 2.01,
-    "net": 2.05
+    "pid": 1.81,
+    "lqr": 1.56,
+    "net": 1.12
    }
   },
   {
@@ -283,9 +283,9 @@
    "better": "lower",
    "tie": 0.2,
    "values": {
-    "pid": 2.88,
-    "lqr": 2.72,
-    "net": 2.72
+    "pid": 3.24,
+    "lqr": 3.29,
+    "net": 2.88
    }
   },
   {
@@ -295,8 +295,8 @@
    "better": "higher",
    "values": {
     "pid": 30,
-    "lqr": 20,
-    "net": 20
+    "lqr": 30,
+    "net": 40
    }
   }
  ]

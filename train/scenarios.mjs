@@ -7,7 +7,10 @@ import { CONTROL_DT, MOTOR_SPEED_MAX } from '../js/sim/config.js';
 const between = (random, a) => (2 * random() - 1) * a;
 
 export const PENDULUM_SECONDS = 5;
-export const MOTOR_SECONDS = 3;
+// Seconds each motor target is held. With 1 s the network learned integral action
+// so weak that it was still 4.6 rad/s off after 6 s (see docs/how-it-works.md).
+const HOLD = 3;
+export const MOTOR_SECONDS = 3 * HOLD;
 
 // spread (0..1] widens the starting states; training grows it from small to full.
 export function pendulumCost(controller, seed, spread = 1) {
@@ -40,8 +43,8 @@ export function motorCost(controller, seed) {
   for (let k = 0; k < steps; k++) {
     const t = k * CONTROL_DT;
     // Setpoint changes each second; load changes half a second later.
-    const ref = refs[Math.min(2, Math.floor(t))];
-    const load = t < 0.5 ? 0 : loads[Math.min(2, Math.floor(t - 0.5))];
+    const ref = refs[Math.min(2, Math.floor(t / HOLD))];
+    const load = t < 0.5 * HOLD ? 0 : loads[Math.min(2, Math.floor(t / HOLD - 0.5))];
     sim.step(ref, load);
   }
   return sim.cost;
