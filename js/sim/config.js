@@ -14,8 +14,10 @@ export const MOTOR_SPEED_MAX = 90; // rad/s, largest setpoint used in training
 //   integral of q . [x^2, xDot^2, theta^2, thetaDot^2] + r F^2
 export const PENDULUM_COST = Object.freeze({ q: [1, 0.1, 10, 0.1], r: 0.01 });
 
-// Motor score: integral of (error / 50)^2 + slew * (change in V / 12 per step)^2.
-export const MOTOR_COST = Object.freeze({ errorScale: 50, slew: 0.05 });
+// Motor score: integral of (e/50)^2 + steady * |e/50| + slew * (change in V / 12)^2.
+// The |e| term is there because a squared error alone hardly notices a small
+// error that never goes away.
+export const MOTOR_COST = Object.freeze({ errorScale: 50, steady: 0.2, slew: 0.05 });
 
 // Measurement noise standard deviation at noise level 1.
 export const PENDULUM_NOISE = Object.freeze([0.003, 0.015, 0.003, 0.015]); // m, m/s, rad, rad/s

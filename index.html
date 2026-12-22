@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control Arena: PID vs LQR vs a learned controller</title>
+  <meta name="description" content="Push an inverted pendulum and load a DC motor while three controllers try to hold them.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Control Arena</h1>
+    <p>Three controllers, the same plant, the same push. Disturb them and see which one holds.</p>
+  </header>
+
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-pendulum" aria-controls="pendulum" aria-selected="true">Pendulum</button>
+    <button role="tab" id="tab-motor" aria-controls="motor" aria-selected="false">DC motor</button>
+    <button role="tab" id="tab-scorecard" aria-controls="scorecard" aria-selected="false">Scorecard</button>
+  </nav>
+
+  <noscript><p class="notice">This page needs JavaScript.</p></noscript>
+  <p class="notice" id="load-error" hidden></p>
+
+  <main>
+    <section id="pendulum" role="tabpanel" aria-labelledby="tab-pendulum">
+      <div class="arena">
+        <div class="view">
+          <div class="racers" id="p-racers"></div>
+          <canvas id="p-stage" aria-label="Three carts balancing poles. Drag sideways to push the pole tips."></canvas>
+          <div class="row quick" id="p-quick"></div>
+          <p class="hint">Drag sideways on the picture to push all pole tips with the same force.</p>
+          <div class="plots" id="p-plots"></div>
+        </div>
+        <aside class="controls" id="p-controls"></aside>
+      </div>
+      <div class="explain" id="p-explain"></div>
+    </section>
+
+    <section id="motor" role="tabpanel" aria-labelledby="tab-motor" hidden>
+      <div class="arena">
+        <div class="view">
+          <div class="racers" id="m-racers"></div>
+          <canvas id="m-stage" aria-label="Three DC motors chasing the same speed setpoint."></canvas>
+          <div class="row quick" id="m-quick"></div>
+          <div class="plots" id="m-plots"></div>
+        </div>
+        <aside class="controls" id="m-controls"></aside>
+      </div>
+      <div class="explain" id="m-explain"></div>
+    </section>
+
+    <section id="scorecard" role="tabpanel" aria-labelledby="tab-scorecard" hidden>
+      <div id="s-body" class="scorecard"><p>Loading results…</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Everything runs in your browser. The physics, the controllers and the training script are the same JavaScript files.
+    <a href="https://github.com/nguyenhoang041106/control-arena">Source code</a></p>
+  </footer>
+
+  <script>
+    if (location.protocol === 'file:') {
+      const box = document.getElementById('load-error');
+      box.textContent = 'Open this through a web server, not as a file. In this folder run: python -m http.server 8000, then visit http://localhost:8000';
+      box.hidden = false;
+    }
+  </script>
+  <script type="module" src="js/app/main.js"></script>
+</body>
+</html>

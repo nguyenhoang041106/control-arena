@@ -1,0 +1,29 @@
+
+pendulum
+Score on 200 unseen practice-style cases                       1.64     1.61     1.58  cost
+Time to settle from a 5° tilt                                  1.39     1.63     1.82  s
+Cart offset left after 20 s, no disturbance                     0.1        0      2.5  cm
+Largest starting tilt it recovers from                           36       38       38  °
+Farthest off-centre start it recovers from                      2.2      2.2      2.2  m
+Hardest 0.1 s push on the pole tip it survives                  2.1      2.2      2.3  N
+Strongest steady wind it holds for 20 s                        0.44      0.6     0.56  N
+How far a 0.25 N wind pushes the cart off centre               98.2    100.7       91  cm
+Highest sensor noise with no fall in 20 runs                     34       35       34  × nominal
+Force jitter at nominal noise (RMS)                            0.63     0.43      0.6  N
+Longest actuator delay it tolerates                              70       80       80  ms
+Weakest motor that still recovers a 10° tilt                      3        3        3  N
+Heaviest pole it still balances                                30.5       19       30  × nominal
+Shortest pole it still balances                                 0.1      0.1      0.1  × nominal
+
+motor
+Score on 200 unseen practice-style cases                      0.429    0.429    0.434  cost
+Time to reach 60 rad/s and stay within 1 rad/s                 0.19     0.22     0.17  s
+Overshoot on that step                                          0.3     1.21     1.01  rad/s
+Speed lost when a 0.2 N·m load lands                            3.9     4.39     3.75  rad/s
+Time to get back within 1 rad/s after it                       0.13     0.16     null  s
+Error left under that load                                        0        0      0.5  rad/s
+Worst steady error over targets −90 to 90                         0        0     4.43  rad/s
+Error at 110 rad/s, faster than it practised                      0        0     0.55  rad/s
+Voltage jitter at 3× sensor noise (RMS change per 10 ms)       3.18     2.01     2.05  V
+Overshoot with 5× the inertia                                  2.88     2.72     2.72  rad/s
+Longest actuator delay with steady speed                         30       20       20  ms

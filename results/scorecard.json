@@ -1,0 +1,303 @@
+{
+ "pendulum": [
+  {
+   "id": "exam",
+   "label": "Score on 200 unseen practice-style cases",
+   "unit": "cost",
+   "better": "lower",
+   "tie": 0.05,
+   "values": {
+    "pid": 1.64,
+    "lqr": 1.61,
+    "net": 1.58
+   }
+  },
+  {
+   "id": "settle",
+   "label": "Time to settle from a 5° tilt",
+   "note": "angle within 0.5° and cart within 5 cm for good",
+   "unit": "s",
+   "better": "lower",
+   "values": {
+    "pid": 1.39,
+    "lqr": 1.63,
+    "net": 1.82
+   }
+  },
+  {
+   "id": "offset",
+   "label": "Cart offset left after 20 s, no disturbance",
+   "unit": "cm",
+   "better": "lower",
+   "tie": 0.5,
+   "values": {
+    "pid": 0.1,
+    "lqr": 0,
+    "net": 2.5
+   }
+  },
+  {
+   "id": "tilt",
+   "label": "Largest starting tilt it recovers from",
+   "unit": "°",
+   "better": "higher",
+   "values": {
+    "pid": 36,
+    "lqr": 38,
+    "net": 38
+   }
+  },
+  {
+   "id": "offcentre",
+   "label": "Farthest off-centre start it recovers from",
+   "note": "training starts stayed within 1 m",
+   "unit": "m",
+   "better": "higher",
+   "tie": 0.05,
+   "values": {
+    "pid": 2.2,
+    "lqr": 2.2,
+    "net": 2.2
+   }
+  },
+  {
+   "id": "push",
+   "label": "Hardest 0.1 s push on the pole tip it survives",
+   "unit": "N",
+   "better": "higher",
+   "tie": 0.05,
+   "values": {
+    "pid": 2.1,
+    "lqr": 2.2,
+    "net": 2.3
+   }
+  },
+  {
+   "id": "wind",
+   "label": "Strongest steady wind it holds for 20 s",
+   "unit": "N",
+   "better": "higher",
+   "tie": 0.01,
+   "values": {
+    "pid": 0.44,
+    "lqr": 0.6,
+    "net": 0.56
+   }
+  },
+  {
+   "id": "windShift",
+   "label": "How far a 0.25 N wind pushes the cart off centre",
+   "unit": "cm",
+   "better": "lower",
+   "tie": 1,
+   "values": {
+    "pid": 98.2,
+    "lqr": 100.7,
+    "net": 91
+   }
+  },
+  {
+   "id": "noise",
+   "label": "Highest sensor noise with no fall in 20 runs",
+   "unit": "× nominal",
+   "better": "higher",
+   "values": {
+    "pid": 34,
+    "lqr": 35,
+    "net": 34
+   }
+  },
+  {
+   "id": "chatter",
+   "label": "Force jitter at nominal noise (RMS)",
+   "unit": "N",
+   "better": "lower",
+   "tie": 0.02,
+   "values": {
+    "pid": 0.63,
+    "lqr": 0.43,
+    "net": 0.6
+   }
+  },
+  {
+   "id": "delay",
+   "label": "Longest actuator delay it tolerates",
+   "unit": "ms",
+   "better": "higher",
+   "values": {
+    "pid": 70,
+    "lqr": 80,
+    "net": 80
+   }
+  },
+  {
+   "id": "limit",
+   "label": "Weakest motor that still recovers a 10° tilt",
+   "unit": "N",
+   "better": "lower",
+   "tie": 0.05,
+   "values": {
+    "pid": 3,
+    "lqr": 3,
+    "net": 3
+   }
+  },
+  {
+   "id": "heavy",
+   "label": "Heaviest pole it still balances",
+   "unit": "× nominal",
+   "better": "higher",
+   "tie": 0.05,
+   "values": {
+    "pid": 30.5,
+    "lqr": 19,
+    "net": 30
+   }
+  },
+  {
+   "id": "short",
+   "label": "Shortest pole it still balances",
+   "unit": "× nominal",
+   "better": "lower",
+   "tie": 0.01,
+   "values": {
+    "pid": 0.1,
+    "lqr": 0.1,
+    "net": 0.1
+   }
+  }
+ ],
+ "motor": [
+  {
+   "id": "exam",
+   "label": "Score on 200 unseen practice-style cases",
+   "unit": "cost",
+   "better": "lower",
+   "tie": 0.002,
+   "values": {
+    "pid": 0.429,
+    "lqr": 0.429,
+    "net": 0.434
+   }
+  },
+  {
+   "id": "settle",
+   "label": "Time to reach 60 rad/s and stay within 1 rad/s",
+   "unit": "s",
+   "better": "lower",
+   "tie": 0.02,
+   "values": {
+    "pid": 0.19,
+    "lqr": 0.22,
+    "net": 0.17
+   }
+  },
+  {
+   "id": "overshoot",
+   "label": "Overshoot on that step",
+   "unit": "rad/s",
+   "better": "lower",
+   "tie": 0.2,
+   "values": {
+    "pid": 0.3,
+    "lqr": 1.21,
+    "net": 1.01
+   }
+  },
+  {
+   "id": "dip",
+   "label": "Speed lost when a 0.2 N·m load lands",
+   "unit": "rad/s",
+   "better": "lower",
+   "tie": 0.2,
+   "values": {
+    "pid": 3.9,
+    "lqr": 4.39,
+    "net": 3.75
+   }
+  },
+  {
+   "id": "recover",
+   "label": "Time to get back within 1 rad/s after it",
+   "unit": "s",
+   "better": "lower",
+   "tie": 0.02,
+   "values": {
+    "pid": 0.13,
+    "lqr": 0.16,
+    "net": null
+   }
+  },
+  {
+   "id": "loadError",
+   "label": "Error left under that load",
+   "unit": "rad/s",
+   "better": "lower",
+   "tie": 0.05,
+   "values": {
+    "pid": 0,
+    "lqr": 0,
+    "net": 0.5
+   }
+  },
+  {
+   "id": "targets",
+   "label": "Worst steady error over targets −90 to 90",
+   "unit": "rad/s",
+   "better": "lower",
+   "tie": 0.05,
+   "values": {
+    "pid": 0,
+    "lqr": 0,
+    "net": 4.43
+   }
+  },
+  {
+   "id": "outside",
+   "label": "Error at 110 rad/s, faster than it practised",
+   "unit": "rad/s",
+   "better": "lower",
+   "tie": 0.05,
+   "values": {
+    "pid": 0,
+    "lqr": 0,
+    "net": 0.55
+   }
+  },
+  {
+   "id": "jitter",
+   "label": "Voltage jitter at 3× sensor noise (RMS change per 10 ms)",
+   "unit": "V",
+   "better": "lower",
+   "tie": 0.02,
+   "values": {
+    "pid": 3.18,
+    "lqr": 2.01,
+    "net": 2.05
+   }
+  },
+  {
+   "id": "inertia",
+   "label": "Overshoot with 5× the inertia",
+   "unit": "rad/s",
+   "better": "lower",
+   "tie": 0.2,
+   "values": {
+    "pid": 2.88,
+    "lqr": 2.72,
+    "net": 2.72
+   }
+  },
+  {
+   "id": "delay",
+   "label": "Longest actuator delay with steady speed",
+   "unit": "ms",
+   "better": "higher",
+   "values": {
+    "pid": 30,
+    "lqr": 20,
+    "net": 20
+   }
+  }
+ ]
+}
