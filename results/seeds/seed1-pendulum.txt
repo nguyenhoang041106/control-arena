@@ -1,0 +1,15 @@
+pendulum
+Score on 200 unseen practice-style cases                       1.64     1.61      1.6  cost
+Time to settle from a 5° tilt                                  1.39     1.63     2.57  s
+Cart offset left after 20 s, no disturbance                     0.1        0      4.2  cm
+Largest starting tilt it recovers from                           36       38       35  °
+Farthest off-centre start it recovers from                      2.2      2.2      2.2  m
+Hardest 0.1 s push on the pole tip it survives                  2.1      2.2        2  N
+Strongest steady wind it holds for 20 s                        0.44      0.6     0.66  N
+How far a 0.25 N wind pushes the cart off centre               98.2    100.7     94.8  cm
+Highest sensor noise with no fall in 20 runs                     34       35       34  × nominal
+Force jitter at nominal noise (RMS)                            0.63     0.43      0.8  N
+Longest actuator delay it tolerates                              70       80       80  ms
+Weakest motor that still recovers a 10° tilt                      3        3        3  N
+Heaviest pole it still balances                                30.5       19     31.5  × nominal
+Shortest pole it still balances                                 0.1      0.1      0.1  × nominal

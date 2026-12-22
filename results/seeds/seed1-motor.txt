@@ -1,0 +1,12 @@
+motor
+Score on 200 unseen practice-style cases                      0.449    0.448    0.471  cost
+Time to reach 60 rad/s and stay within 1 rad/s                 0.18     0.24     0.14  s
+Overshoot on that step                                         0.45      1.2     0.56  rad/s
+Speed lost when a 0.2 N·m load lands                           4.74        5     4.25  rad/s
+Time to get back within 1 rad/s after it                       0.15     0.19     0.86  s
+Error still there 6 s after the load lands                        0        0      0.1  rad/s
+Worst error after 6 s, targets −90 to 90                          0        0     0.05  rad/s
+Error after 6 s at 110 rad/s, faster than it practised            0        0     0.46  rad/s
+Voltage jitter at 3× sensor noise (RMS change per 10 ms)       1.81     1.56     1.35  V
+Overshoot with 5× the inertia                                  3.24     3.29     3.32  rad/s
+Longest actuator delay with steady speed                         30       30       30  ms
