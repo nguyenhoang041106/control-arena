@@ -17,11 +17,11 @@ Last updated 23 December 2026.
 - `node --test test/*.test.mjs`: physics, controllers, simulation, scoring rules.
 - `python tools/e2e.py`: the real page in Chrome at 1280, 1024, 390 and 320 px wide, including real touch dragging on the phone sizes.
 - Every slider at its extremes: no numerical failure.
+- The GitHub Pages workflow ran successfully, and the published page loads with no console errors.
 
 ## Not checked
 
 - No real phone and no browser other than Chrome.
-- The GitHub Pages workflow has never run.
 - No real hardware.
 - No independent review of the code.
 
