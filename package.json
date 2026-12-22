@@ -1,0 +1,13 @@
+{
+  "name": "control-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PID, LQR and a learned controller on an inverted pendulum and a DC motor, in the browser.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "tune": "node train/train.mjs",
+    "benchmark": "node train/benchmark.mjs",
+    "serve": "python -m http.server 8000"
+  }
+}
